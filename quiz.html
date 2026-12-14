@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quest | The AdVEEnture Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone-screen quiz-screen">
+    <header class="island-header">
+      <img src="images/island-bg.png" alt="Floating Island" class="island-bg" />
+      <img src="images/visa-logo.png" alt="VISA" class="visa-logo" />
+    </header>
+
+    <section class="quiz-body fade-in" id="quizContainer">
+      <h2 class="question-label" id="questionLabel">Question 1</h2>
+      <p class="question-text" id="questionText"></p>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="progress-dots" id="progressDots" aria-label="Quiz progress">
+        <span class="progress-dot active"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

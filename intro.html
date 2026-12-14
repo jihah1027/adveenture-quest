@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction | The AdVEEnture Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone-screen intro-screen fade-in">
+    <div class="intro-top">
+      <img src="images/visa-logo.png" alt="VISA" class="visa-logo" />
+
+      <div class="intro-content">
+        <h2 class="intro-heading" id="introGreeting">
+          Welcome to<br />The AdVEEnture Quest.
+        </h2>
+
+        <p class="intro-text">
+          The goal is to reach the Crystal Summit before sunset.
+        </p>
+
+        <p class="intro-text">
+          Along the way, you'll encounter challenges that reveal your natural play style.
+        </p>
+      </div>
+    </div>
+
+    <div class="intro-bottom">
+      <img src="images/intro-mascot.png" alt="Quest Mascot" class="intro-mascot" />
+      <div class="intro-cta-wrap">
+        <a href="quiz.html" class="btn-primary">Start Quest</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const playerName = sessionStorage.getItem('playerName');
+    const greetingEl = document.getElementById('introGreeting');
+
+    if (playerName) {
+      greetingEl.textContent = '';
+      greetingEl.append(
+        document.createTextNode(`Hi, ${playerName}!`),
+        document.createElement('br'),
+        document.createTextNode('Welcome to The AdVEEnture Quest.')
+      );
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The AdVEEnture Quest | Visa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone-screen home-screen fade-in">
+    <header class="home-header">
+      <img src="images/visa-logo.png" alt="VISA" class="visa-logo" />
+      <h1 class="quest-title">
+        <span class="small-the">The</span>
+        AdVEEnture<br />Quest
+      </h1>
+    </header>
+
+    <div class="home-art-wrap">
+      <img src="images/home-art.png" alt="The AdVEEnture Quest Characters" class="home-art" />
+    </div>
+
+    <form id="startForm" class="home-form" autocomplete="off">
+      <input
+        type="text"
+        id="playerNameInput"
+        class="name-input"
+        placeholder="Insert your name"
+        maxlength="24"
+      />
+      <button type="submit" class="btn-primary">Let's Begin!</button>
+    </form>
+  </main>
+
+  <script>
+    const startForm = document.getElementById('startForm');
+    const nameInput = document.getElementById('playerNameInput');
+
+    // Clear previous quiz session whenever starting fresh
+    sessionStorage.removeItem('questScores');
+
+    // Pre-fill if they came back to edit their name
+    const savedName = sessionStorage.getItem('playerName');
+    if (savedName) nameInput.value = savedName;
+
+    startForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const playerName = nameInput.value.trim();
+      sessionStorage.setItem('playerName', playerName);
+      window.location.href = 'intro.html';
+    });
+  </script>
+</body>
+</html>

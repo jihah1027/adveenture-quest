@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Play Style | The AdVEEnture Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone-screen result-screen fade-in">
+    <div class="result-hero">
+      <img src="images/island-bg.png" alt="Floating Island" class="island-bg" />
+      <img id="resultImg" src="images/healer.png" alt="Character" class="result-character" />
+    </div>
+
+    <section class="result-info">
+      <p class="result-prefix" id="resultPrefix">You are a</p>
+      <h1 class="result-role" id="resultRole">HEALER</h1>
+      <div class="result-desc" id="resultDesc"></div>
+    </section>
+
+    <footer class="result-footer">
+      <div class="gift-note">
+        <svg class="gift-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20 7h-2.18A3 3 0 0 0 15 3a2.96 2.96 0 0 0-3 1.54A2.96 2.96 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 1-1h1ZM9 5h1a1 1 0 0 1 1 1v1H9a1 1 0 1 1 0-2ZM4 9h7v2H4V9Zm2 4h5v7H6v-7Zm12 7h-5v-7h5v7Zm2-9h-7V9h7v2Z"/>
+        </svg>
+        <span>Don't miss a special gift</span>
+      </div>
+
+      <a
+        href="https://my.visa.com/jp_en/login?returnTo=%2Fhome"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary btn-redeem"
+      >
+        Click here
+      </a>
+
+      <a href="index.html" class="retake-link">Play Again</a>
+    </footer>
+  </main>
+
+  <script>
+    const RESULTS = {
+      healer: {
+        title: "HEALER",
+        image: "images/healer.png",
+        paragraphs: [
+          "You are the heart that keeps the team going! You always make sure everyone is prepared and comfortable.",
+          "Whenever a teammate is struggling or running low on energy, you're the first one there to lift them up."
+        ]
+      },
+      tank: {
+        title: "TANK",
+        image: "images/tank.png",
+        paragraphs: [
+          "You are the ultimate shield for your squad! You always look out for the safest route, step up to clear obstacles for others, and make sure everyone moves forward steadily, no one gets left behind on your watch."
+        ]
+      },
+      archer: {
+        title: "ARCHER",
+        image: "images/archer.png",
+        paragraphs: [
+          "You always keep your eyes on the prize! You prefer scouting ahead for the clearest, most precise path.",
+          "When obstacles appear or time runs short, you cut out the noise and lock straight onto the main objective."
+        ]
+      },
+      mage: {
+        title: "MAGE",
+        image: "images/mage.png",
+        paragraphs: [
+          "You win with brains over brawn! Drawn to mysteries and hidden clues, you love figuring out how obstacles work to outsmart them and you always spot the clever shortcuts that everyone else misses."
+        ]
+      },
+      warrior: {
+        title: "WARRIOR",
+        image: "images/warrior.png",
+        paragraphs: [
+          "You live for the thrill of the action! You jump straight into the adventure, chase the biggest rewards, tackle challenges head-on, and rally the whole team for an unstoppable final push."
+        ]
+      }
+    };
+
+    // Allows quick previewing during pitch via result.html?role=mage (etc.)
+    const urlRole = new URLSearchParams(window.location.search).get("role")?.toLowerCase();
+    const savedRole = sessionStorage.getItem("questResult");
+    const roleKey = RESULTS[urlRole] ? urlRole : (RESULTS[savedRole] ? savedRole : "healer");
+    const data = RESULTS[roleKey];
+
+    const playerName = sessionStorage.getItem("playerName");
+    const prefixEl = document.getElementById("resultPrefix");
+    prefixEl.textContent = playerName ? `${playerName}, you are a` : "You are a";
+
+    const imgEl = document.getElementById("resultImg");
+    imgEl.src = data.image;
+    imgEl.alt = data.title;
+
+    document.getElementById("resultRole").textContent = data.title;
+
+    const descEl = document.getElementById("resultDesc");
+    descEl.textContent = "";
+    data.paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      descEl.appendChild(p);
+    });
+  </script>
+</body>
+</html>
