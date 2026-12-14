@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan QR | The AdVEEnture Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone-screen qr-screen fade-in">
+    <div class="qr-top">
+      <img src="images/visa-logo.png" alt="VISA" class="visa-logo" />
+
+      <h1 class="quest-title">
+        <span class="small-the">The</span>
+        AdVEEnture<br />Quest
+      </h1>
+
+      <!-- Clickable QR box (also scannable from a phone) -->
+      <a href="index.html" class="qr-card" title="Tap or scan to start">
+        <div id="qrcode"></div>
+      </a>
+
+      <div class="scan-pill">Scan QR Code</div>
+      <p class="qr-tagline">Reveal your natural play style!</p>
+    </div>
+
+    <div class="qr-art-wrap">
+      <img src="images/warrior.png" alt="Quest Warrior" class="qr-art" />
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // Uses live GitHub Pages URL automatically
+    const isLocalFile = window.location.protocol === "file:";
+    const homeUrl = isLocalFile
+      ? "https://jihah1027.github.io/adveenture-quest/"
+      : new URL("index.html", window.location.href).href;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: homeUrl,
+      width: 175,
+      height: 175,
+      colorDark: "#091878",
+      colorLight: "#FFFFFF",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
